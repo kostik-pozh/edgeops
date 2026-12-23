@@ -1,0 +1,6 @@
+interface:
+  display_name: "EdgeOps"
+  short_description: "Diagnose and plan changes for edge services"
+  default_prompt: "Use $edgeops to diagnose this Cloudflare issue and propose a verifiable fix."
+policy:
+  allow_implicit_invocation: true

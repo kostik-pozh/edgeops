@@ -1,0 +1,14 @@
+.env*
+*.har
+*.pcap*
+*.log
+*.tfstate*
+*.pem
+*.key
+*.crt
+*.csv
+*.json
+*.zip
+.DS_Store
+__pycache__/
+.venv/
