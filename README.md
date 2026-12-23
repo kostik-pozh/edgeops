@@ -27,3 +27,7 @@ printf 'HTTP/2 200\r\nCF-Cache-Status: HIT\r\nAge: 12\r\n\r\n' | python3 scripts
 The output contains status 200, cache HIT and age_seconds 12. Supply response header blocks only. The parser is not a HAR sanitizer or a validation of origin health.
 
 Run `python3 -B -m unittest discover -s tests` for offline tests. See [SECURITY.md](SECURITY.md) before sharing examples.
+
+## License
+
+EdgeOps is available under the [MIT License](LICENSE).
