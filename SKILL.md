@@ -10,7 +10,7 @@ Respond in the user's language. Keep product names, log fields and UI labels rec
 ## Select the relevant guide
 
 - [Delivery](references/delivery.md) covers DNS, TLS, caching, performance and load balancing.
-- [Application protection](references/protection.md) covers WAF decisions, bot signals, rate limits and DDoS response.
+- [Application protection](references/protection.md) covers WAF decisions, Worker subrequests, bot signals, rate limits and DDoS response.
 - [Connectivity](references/connectivity.md) covers Access, Gateway, Cloudflare One Client, Tunnel, WAN, Transit and email security.
 - [Changes](references/changes.md) covers architecture, API and Terraform, validation, rollback and support handoff.
 
