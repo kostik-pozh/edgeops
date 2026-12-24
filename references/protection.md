@@ -33,6 +33,26 @@ For a standard proxied hostname, match the [zone that initiated the subrequest](
 (http.host eq "api.example.org" and cf.worker.upstream_zone eq "example.com")
 ```
 
-For a cross-zone request to a regional hostname, the field can be empty. Follow the [regional hostname example](https://developers.cloudflare.com/waf/custom-rules/use-cases/block-worker-subrequests/) for the conditional header check and Snippets limitation. On ordinary paths Cloudflare adds CF-Worker after WAF evaluation. A manually supplied header cannot establish identity.
+### Allow only selected Worker zones
+
+Decide whether direct clients should still reach the host. Choose one Block expression instead of the single-zone block above. Include the site's own Worker zone if required. Nonmatches remain subject to other controls.
+
+Keep direct access for a public endpoint by including the empty string.
+
+```text
+(http.host eq "api.example.org" and not cf.worker.upstream_zone in {"" "example.com" "example.net"})
+```
+
+For a Worker-only endpoint omit the empty string. Check direct health probes and webhooks before rollout. Retain application authentication.
+
+```text
+(http.host eq "api.example.org" and not cf.worker.upstream_zone in {"example.com" "example.net"})
+```
+
+On a standard hostname verify that both variants match an unlisted Worker and neither matches a listed one. Only the strict variant should match a direct client. Another hostname should remain unaffected.
+
+### Regional exceptions and verification
+
+For a cross-zone request to a regional hostname, the field can be empty. The public variant then misses unlisted Workers and the strict variant blocks listed ones too. Follow the [regional hostname example](https://developers.cloudflare.com/waf/custom-rules/use-cases/block-worker-subrequests/) for the conditional header check and Snippets limitation. On ordinary paths Cloudflare adds CF-Worker after WAF evaluation. A manually supplied header cannot establish identity.
 
 Validate with an authorized Worker and a direct request to the same URL. Check a trusted integration too. Use Log if available before Block. Correlate the rule ID and action in Security Events. If a control matches unexpectedly, disable only the new rule and reassess scope.
